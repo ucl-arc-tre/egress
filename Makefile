@@ -21,8 +21,8 @@ DEV_AUTH_IMAGE := "localhost/auth-server:latest"
 DEV_AUTH_NODEPORT := 32002
 DEV_AUTH_EXTERNAL_PORT := 8900
 
-DEV_RUSTFS_ACCESS_KEY := "s3user"
-DEV_RUSTFS_SECRET_KEY := "s3user"
+DEV_RUSTFS_ACCESS_KEY := "rustfss3user"
+DEV_RUSTFS_SECRET_KEY := "rustfss3user"
 DEV_RQLITE_USERNAME := "dbuser"
 DEV_RQLITE_PASSWORD := "dbuser"
 
