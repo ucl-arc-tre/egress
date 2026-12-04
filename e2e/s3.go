@@ -17,7 +17,7 @@ const (
 	devEndpoint = "http://localhost:8081"
 	bucketName  = "bucket1"
 	accessKey   = "rustfss3user"
-	secretKey   = "rustfss3user" // pragma: allowlist secret // #nosec G101
+	secretKey   = "rustfss3user" // #nosec G101 // pragma: allowlist secret
 	region      = "us-east-1"
 )
 
