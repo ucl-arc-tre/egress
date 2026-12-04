@@ -21,10 +21,19 @@ jobs:
         with:
           persist-credentials: false
 
+      - name: Check chart version matches tag
+        run: |
+          chart_version=$(helm show chart ./chart | awk '$1 == "version:" {print $2}')
+          tag_version="${GITHUB_REF_NAME#v}"
+          if [[ -z "$chart_version" || "$tag_version" != "$chart_version" ]]; then
+            echo "::error::Git tag '$GITHUB_REF_NAME' does not match chart version '$chart_version' (expected '$chart_version' or 'v$chart_version')."
+            exit 1
+          fi
+
       - name: Login
         run: |
           echo ${{ secrets.GITHUB_TOKEN }} | \
-            helm registry login ${{ env.REGISTRY }}/${{ github.repository_owner }} --username ${{ github.actor }} --password-stdin
+            helm registry login ${{ env.REGISTRY }} --username ${{ github.actor }} --password-stdin
 
       - name: Package and push
         working-directory: ./chart
