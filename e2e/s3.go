@@ -16,8 +16,8 @@ import (
 const (
 	devEndpoint = "http://localhost:8081"
 	bucketName  = "bucket1"
-	accessKey   = "s3user"
-	secretKey   = "s3user" // pragma: allowlist secret
+	accessKey   = "rustfss3user"
+	secretKey   = "rustfss3user" // pragma: allowlist secret
 	region      = "us-east-1"
 )
 
