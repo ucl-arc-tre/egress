@@ -24,7 +24,7 @@ jobs:
       - name: Login
         run: |
           echo ${{ secrets.GITHUB_TOKEN }} | \
-            helm registry login ${{ env.REGISTRY }}/${{ github.repository_owner }} --username ${{ github.actor }} --password-stdin
+            helm registry login ${{ env.REGISTRY }} --username ${{ github.actor }} --password-stdin
 
       - name: Package and push
         working-directory: ./chart
